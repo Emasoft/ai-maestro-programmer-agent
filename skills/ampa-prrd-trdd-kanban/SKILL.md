@@ -15,9 +15,8 @@ in `ai-maestro-plugin`.
 
 ## Approval discipline
 
-Check
-[references/exempt-operations.md](references/exempt-operations.md)
-in the universal skill BEFORE triggering any transition. MEMBER's
+Check the **prrd-trdd-kanban** universal skill's `exempt-operations.md`
+reference (bundled in ai-maestro-plugin) BEFORE triggering any transition. MEMBER's
 **exempt** operations (no MANAGER approval): `dev → testing` (signal
 code ready), `testing → ai_review` on PASS, `testing → dev` on FAIL
 (mechanical bounce), recording `implementation-commits` SHAs,
