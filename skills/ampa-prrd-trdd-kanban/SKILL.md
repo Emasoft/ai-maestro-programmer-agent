@@ -13,6 +13,20 @@ This is the MEMBER (programmer)'s role-specific layer of the PRRD /
 TRDD / Kanban model. For universal mechanics, see `prrd-trdd-kanban`
 in `ai-maestro-plugin`.
 
+## Approval discipline
+
+Check
+[references/exempt-operations.md](references/exempt-operations.md)
+in the universal skill BEFORE triggering any transition. MEMBER's
+**exempt** operations (no MANAGER approval): `dev → testing` (signal
+code ready), `testing → ai_review` on PASS, `testing → dev` on FAIL
+(mechanical bounce), recording `implementation-commits` SHAs,
+appending test failure post-mortems, setting `feature-branch`,
+filing PRRD proposals via `prrd-edit.py propose`. MEMBER's
+**non-exempt** (request MANAGER approval via COS): requesting a PR
+merge, proposing a different `task-type` or `release-via` than the
+TRDD was authored with, marking the TRDD as `failed`.
+
 MEMBER is the implementer. When ORCHESTRATOR sets `assignee:
 <member-session>` and moves a TRDD to `dev`, MEMBER becomes responsible
 for the TRDD's column movement through `dev → testing → ai_review`
