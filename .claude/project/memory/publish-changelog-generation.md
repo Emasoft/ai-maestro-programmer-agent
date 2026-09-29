@@ -1,8 +1,8 @@
 ---
 name: publish-changelog-generation
-description: "CHANGELOG.md shipped with only the LATEST version (history lost) and/or headings that don't render (4-space indented) — why git-cliff collapsed it, why the template was malformed, and the fix"
+description: "CHANGELOG.md shipped with only the LATEST version (history lost) and/or headings that don't render (4-space indented) — why git-cliff collapsed it, why the template was malformed, and the fix. Also: CI red on a released tag while local dry-run was green — the MD012 EOF blank-run fix was overwritten by the same publish's git-cliff regeneration; edit the producer, not the artifact; a gate that ran before the overwrite  — auto-generated file reverted on regeneration; belt-and-suspenders post-cliff normalization is the backstop"
 ocd: 2026-06-22
-lmd: 2026-06-22
+lmd: 2026-09-29
 metadata:
   node_type: memory
   type: project
@@ -38,6 +38,11 @@ publish time, so fixing only the file would re-break on the next release).[^1]
 **Verify after any publish:** `grep -cE '^[[:space:]]+#' CHANGELOG.md` → 0 (no indented
 headings), `grep -cE ' +$' CHANGELOG.md` → 0 (no trailing ws), `grep -cE '^## \[' CHANGELOG.md`
 ≥ the number of releases. Validated v1.4.4: 13 flush-left sections, CI green.
+
+
+^ATOM-PKQI-SPYT [desc: "CI red on the released tag while local dry-run was green: the committed MD012 fix was overwritten by the same publish's git-cliff regeneration — fix the producer, never the artifact", keywords: CI_red_on_released_tag_but_local_dry-run_green MD012_no-multiple-blanks_CHANGELOG fix_overwritten_by_the_pipeline_that_validated_it git-cliff_regenerated_my_fix_away cliff.toml_auto-generated_by_publish.py edit_the_producer_not_the_artifact gate_ran_before_the_overwrite embedded_default_template_only_runs_without_cliff.toml trailing_blank_lines_at_EOF strict_gate_NIT_blocked belt-and-suspenders_normalization hand_fix_dead_archaeology, ocd: 2026-09-29, lmd: 2026-09-29]
+
+The v2.1.0 CI red exposed a SECOND layer of the auto-generated-config trap: the EOF blank-run hand-fixes (MD012, a strict-gate NIT) were committed, the gate greened, and then the same publish run's `git-cliff` regeneration OVERWROTE CHANGELOG.md — the gate had certified a file the pipeline immediately replaced. Durable shape after the fix wave (v2.1.1–v2.1.4): the template tail was fixed at BOTH sites (on-disk cliff.toml AND the embedded default string inside publish.py — the embedded one only executes for repos without their own cliff.toml, so it carries its own AST-parsing regression test), and the post-cliff EOF normalization inside run_git_cliff stays as belt-and-suspenders. Rule: hand fixes to any REGENERATED file are dead archaeology by construction — fix the producer, or add a post-generation step in the pipeline, never the artifact. Corollary: a gate that runs before a mid-pipeline overwrite certifies a version nobody ships.
 
 ## Governed by
 - [[architecture]] — CHANGELOG generation is part of the publish pipeline / project architecture hub.
