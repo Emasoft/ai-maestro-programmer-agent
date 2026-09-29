@@ -1,8 +1,8 @@
 ---
 name: publish-lint-gate-determinism
-description: "publish.py suddenly fails the lint gate with dozens of ruff errors after no code change — why, and the fix"
+description: "publish.py suddenly fails the lint gate with dozens of ruff errors after no code change / why, and the fix / ruff check dozens of new errors none of them in my diff / is the lint gate broken or did I regress something (neither: the linter drifted) / unpinned uv run --with ruff resolved to a newer ruff whose default rule set expanded / BLE001 PLW1510 S110 EXE001 SIM PIE PLR errors appeared out of nowhere in the publish gate / 64 pre-existing lints in publish.py's intentional blind-excepts blocking a release / pin the ruff rule set in pyproject.toml [tool.ruff.lint] select E4 E7 E9 F / adopting ruff's stricter defaults would be a separate opt-in, this pin only restores determinism / sudden linter failure blocks a publish that passed clean under the older ruff"
 ocd: 2026-07-24
-lmd: 2026-07-24
+lmd: 2026-09-29
 metadata:
   node_type: memory
   type: project

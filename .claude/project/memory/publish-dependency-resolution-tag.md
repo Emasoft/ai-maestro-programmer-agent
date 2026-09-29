@@ -1,8 +1,8 @@
 ---
 name: publish-dependency-resolution-tag
-description: "a plugin that declares a version-constrained dependency on THIS one fails to install with 'no git tag satisfying <range>' against a repo full of tags — why, and the {name}--v{version} tag that fixes it"
+description: "a plugin that declares a version-constrained dependency on THIS one fails to install with 'no git tag satisfying <range>' against a repo full of tags / why, and the {name}--v{version} tag that fixes it / CC resolver filters dependency tags by the '{plugin-name}--v' prefix, so a plain v{version} tag never matches / dependency install fails with no satisfying tag even though the repo is visibly full of releases / looked like an upstream Claude Code bug; it is the plugin-dependencies spec requirement the publisher never met / publish.py Step 12 creates the resolver tag alongside v{version} and Step 13 pushes all three refs in one atomic git push / never run `claude plugin tag <name>` — its positional arg is a PATH, not a tag name, so it silently creates nothing / does the {name}--v{version} tag trigger a workflow (no: release.yml fires only on v*.*.*, validate.yml has no tag trigger) / dependency_resolution_tag() raises on a missing plugin.json name rather than push an unknown--v tag nobody can resolve / keep the version pin; the missing tag, not the pin, was the bug (ai-maestro-programmer-agent#26)"
 ocd: 2026-07-15
-lmd: 2026-07-15
+lmd: 2026-09-29
 metadata:
   node_type: memory
   type: project

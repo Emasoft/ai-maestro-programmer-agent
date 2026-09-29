@@ -1,8 +1,8 @@
 ---
 name: publish-ci-vs-dryrun
-description: "publish.py --dry-run (or the local CPV gate) passed but GitHub CI went RED on CPV validation — why local-green is not CI-green for this plugin, and how to not get surprised at tag time"
+description: "publish.py --dry-run (or the local CPV gate) passed but GitHub CI went RED on CPV validation / why local-green is not CI-green for this plugin, and how to not get surprised at tag time / CI validate.yml failed only after the tag was pushed / reproduce the EXACT CI command (uvx cpv-remote-validate plugin . --strict) before tagging / uvx pulls the LATEST CPV from the git default branch, not the locally-installed CPV publish.py uses / a new CPV release surfaced findings my local dry-run never showed / RC-PIPELINE-DRIFT-001 warnings on the publish / is --force-templates allowed on the pipeline-canonical files (forbidden: it would downgrade the by-design architecture) / tags are immutable; roll FORWARD with another patch bump, never re-tag / CPV#142 CI-only validation failures on the standard ci.yml profile / this plugin has no ci.yml workflow, only validate.yml"
 ocd: 2026-06-21
-lmd: 2026-06-22
+lmd: 2026-09-29
 metadata:
   node_type: memory
   type: project
