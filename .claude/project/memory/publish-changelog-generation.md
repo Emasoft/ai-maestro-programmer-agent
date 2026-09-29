@@ -1,6 +1,6 @@
 ---
 name: publish-changelog-generation
-description: "CHANGELOG.md shipped with only the LATEST version (history lost) and/or headings that don't render (4-space indented) — why git-cliff collapsed it, why the template was malformed, and the fix. Also: CI red on a released tag while local dry-run was green — the MD012 EOF blank-run fix was overwritten by the same publish's git-cliff regeneration; edit the producer, not the artifact; a gate that ran before the overwrite  — auto-generated file reverted on regeneration; belt-and-suspenders post-cliff normalization is the backstop"
+description: "CHANGELOG.md shipped with only the LATEST version (history lost) and/or headings that don't render (4-space indented) — why git-cliff collapsed it, why the template was malformed, and the fix. Also: CI red on a released tag while local dry-run was green — the MD012 EOF blank-run fix was overwritten by the same publish's git-cliff regeneration; edit the producer, not the artifact; a gate that ran before the overwrite certifies a version nobody ships — auto-generated file reverted on regeneration; belt-and-suspenders post-cliff normalization is the backstop"
 ocd: 2026-06-22
 lmd: 2026-09-29
 metadata:
