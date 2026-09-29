@@ -2,7 +2,7 @@
 name: architecture
 description: "how does ai-maestro-programmer-agent work — overview, the main parts (main agent, the ampa-* skills + kanban skill, the CPV-direct publish pipeline, the 3-pillars governance under design/), where the PRRD/TRDDs live"
 ocd: 2026-06-16
-lmd: 2026-07-24
+lmd: 2026-09-29
 metadata:
   node_type: memory
   type: project
@@ -43,5 +43,6 @@ gate. It works standalone or orchestrated within the fleet. Distributed via the
 
 ## See also
 - (lateral links to other functionality hubs, once they exist)
+- [[publish-changelog-generation]]
 
 ## Notes and lessons learned
