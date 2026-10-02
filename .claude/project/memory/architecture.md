@@ -11,6 +11,8 @@ metadata:
   globs: ["agents/**", "skills/**", "scripts/**", "design/**", "docs/**"]
 publish-globally: false
 ---
+^ATOM-AMPA-ROLE [desc: "Claude Code plugin implementing the MEMBER (programmer) role in the AI Maestro fleet: takes an assigned TRDD through dev to ai_review; ships via the Emasoft/ai-maestro-plugins marketplace.", keywords: what_is_AMP ai-maestro-programmer-agent_role MEMBER_programmer_role AI_Maestro_fleet_plugin assigned_TRDD_dev_testing_ai_review opens_PR_after_pre-PR_gate multi-language_implementer Emasoft_ai-maestro-plugins_marketplace depends_on_ai-maestro-plugin, ocd: 2026-06-16, lmd: 2026-09-30]
+
 ai-maestro-programmer-agent (AMPA) is a Claude Code plugin in the AI Maestro fleet.
 It implements the MEMBER (programmer) role: a general-purpose, multi-language
 implementer that takes an assigned TRDD through `dev → testing → ai_review`,
@@ -20,17 +22,22 @@ gate. It works standalone or orchestrated within the fleet. Distributed via the
 `ai-maestro-plugin` (the 3-pillars scripts: PRRD, TRDD, kanban).
 
 ## Parts map
+^ATOM-MAIN-AGNT [desc: "The AMPA main agent file: MEMBER persona, R6 v3 comms (direct AMOA + AMCOS edges), the min-approval-requirement ladder, and the three dialog loops (comprehension / raise-immediately / pre-PR gate).", keywords: main_agent_file MEMBER_persona R6_v3_communication_direct_edges AMOA_AMCOS min-approval-requirement_ladder three_dialog_loops comprehension_handshake in-dev_raise-immediately pre-PR_gate agents_ai-maestro-programmer-agent-main-agent.md, ocd: 2026-06-16, lmd: 2026-09-30]
 - Main agent: `agents/ai-maestro-programmer-agent-main-agent.md` — MEMBER persona,
   R6 v3 comms (direct edges to AMOA + AMCOS), the min-approval-requirement ladder, the three dialog
   loops (comprehension handshake / in-dev raise-immediately / pre-PR gate).
+^ATOM-AMPA-SKIL [desc: "The six ampa-* skills are the MEMBER-policy layer over the granular ama-* pillar skills: task execution, comms, GitHub ops, setup, handoff, kanban.", keywords: ampa_skills_list MEMBER_policy_layer ampa-task-execution ampa-orchestrator-communication ampa-github-operations ampa-project-setup ampa-handoff-management ampa-prrd-trdd-kanban ama-*_pillar_skills granular_pillar_skills, ocd: 2026-06-16, lmd: 2026-09-29]
 - Skills: `ampa-task-execution`, `ampa-orchestrator-communication`,
   `ampa-github-operations`, `ampa-project-setup`, `ampa-handoff-management`,
   `ampa-prrd-trdd-kanban` (the MEMBER-policy layer over the granular ama-* pillar skills).
+^ATOM-PUB-PIPE [desc: "The strict CPV-direct publish pipeline (scripts/publish.py: tests, lint, CPV --strict, bump, tag, push, release) + the process-ancestry pre-push gate; CI invokes uvx cpv-remote-validate.", keywords: publish_pipeline_strict CPV-direct_pipeline scripts_publish.py tests_lint_cpv_bump_tag_push_release process-ancestry_pre-push_gate no_vendored_validators uvx_cpv-remote-validate CI_invokes_cpv, ocd: 2026-06-16, lmd: 2026-09-29]
 - Publish: the strict, CPV-direct pipeline `scripts/publish.py` (tests → lint →
   CPV `--strict` → bump → tag → push → release) + the process-ancestry pre-push
   gate. No vendored validators — CI/publish invoke `uvx … cpv-remote-validate`.
+^ATOM-GOV-RULES [desc: "AMPA governance lives under design/: design/requirements/PRRD.md holds the golden G* / silver S* rules, and design/{proposals,tasks,refused,archived}/ is the 4-zone TRDD lifecycle.", keywords: where_PRRD_lives governance_design_folder design_requirements_PRRD.md golden_G_silver_S_rules 4-zone_TRDD_lifecycle design_proposals_tasks_refused_archived TRDD_folders_location, ocd: 2026-06-16, lmd: 2026-09-30]
 - Governance: `design/requirements/PRRD.md` (golden G* / silver S* rules) + the
   4-zone `design/{proposals,tasks,refused,archived}/` TRDD lifecycle.
+^ATOM-MEM-WIKI [desc: "AMPA uses the global janitor 3-scope wiki (no per-plugin memory): this page is the PROJECT-scope hub; the memory contract + scope routing live in the plugin's CLAUDE.md.", keywords: memory_system_three_scope_wiki janitor_global_wiki no_per-plugin_memory PROJECT_hub_page memory_contract_in_CLAUDE.md scope_routing_location 3-scope_wiki, ocd: 2026-06-16, lmd: 2026-09-30]
 - Memory: the global janitor 3-scope wiki (this page is the PROJECT hub); the
   contract + scope routing live in `CLAUDE.md`.
 

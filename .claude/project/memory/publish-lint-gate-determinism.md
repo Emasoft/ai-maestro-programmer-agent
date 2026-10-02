@@ -10,6 +10,8 @@ metadata:
 publish-globally: false
 ---
 
+^ATOM-RUFF-DRFT [desc: "publish.py's lint gate ran ruff UNPINNED, so defaults drifted: ruff 0.16.0 expanded them, surfacing 64 pre-existing lints and blocking a publish that passed under the older ruff.", keywords: publish.py_lint_gate_ruff_unpinned no_select_in_tool.ruff ruff_default_rule_set_drifts ruff_0.16.0_default_expansion BLE001_PLW1510_S110_EXE001_SIM_PIE_PLR 64_pre-existing_lints publish_blocked_under_newer_ruff uv_run_with_ruff_unpinned, ocd: 2026-07-24, lmd: 2026-09-29]
+
 `scripts/publish.py`'s lint gate runs ruff **UNPINNED** (`uv run --with ruff ruff
 check .`). `pyproject.toml`'s `[tool.ruff]` set only `line-length` with **no
 `select`**, so the gate used ruff's *default* rule set — which **drifts across ruff
@@ -18,6 +20,8 @@ expanded to BLE001 / PLW1510 / S110 / EXE001 / SIM / PIE / PLR, surfacing **64
 pre-existing tooling lints** (49 in publish.py's own intentional blind-excepts) and
 blocking a publish that passed clean under the older ruff v1.4.5/v1.4.6 shipped with.
 Under the shipped gate (`ruff check . --select E4,E7,E9,F`) the tree passes.
+
+^ATOM-RUFF-SEL [desc: "The fix (TRDD-1TXG0EON, 459032f): pin [tool.ruff.lint] select E4,E7,E9,F in pyproject.toml — version-stable, NOT a relaxation (the standard v1.4.x gate); stricter defaults are a separate opt-in.", keywords: pin_ruff_rule_set_pyproject.toml tool.ruff.lint_select_E4_E7_E9_F TRDD-1TXG0EON commit_459032f ruff_gate_version_stable NOT_a_relaxation standard_v1.4.x_gate stricter_defaults_separate_opt-in restore_deterministic_lint_gate, ocd: 2026-07-24, lmd: 2026-09-30]
 
 **Fix (TRDD-1TXG0EON, commit 459032f):** pin the shipped rule set explicitly —
 `[tool.ruff.lint] select = ["E4", "E7", "E9", "F"]`. This restores the exact gate every
