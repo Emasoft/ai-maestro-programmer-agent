@@ -291,7 +291,7 @@ mode. `uvx` ships with [uv](https://docs.astral.sh/uv/).
 
 ## Compatibility with Recent Claude Code Releases
 
-AMPA is verified against Claude Code v2.1.105–**v2.1.284**. Most items below
+AMPA is verified against Claude Code v2.1.105–**v2.1.287**. Most items below
 describe **new platform capabilities** that AMPA users can opt into without
 changing the plugin — but four changes altered how AMPA *executes* and required
 fixes: two in the v2.1.184–v2.1.224 range, one in v2.1.232, and one in v2.1.239.
@@ -467,7 +467,7 @@ None of the above required an AMPA code change. The next table did.
 | **Fixed: a hook or background agent that printed megabytes of error output could overflow the conversation and wedge the session on "Prompt is too long"** | Already defended by design, and worth recording as such: all six `ampa-task-execution` reference procedures carry the same Token rule — *"write all command output to a report file; return only a 2-3 line summary + file path"* (e.g. `references/op-implement-code.md:17-18`) — so AMPA never returned raw command output to its caller in the first place | v2.1.247 |
 | **Sonnet 5's default auto-compact window is now its full 1M context (auto-compacts at ~967K instead of ~934K)** | No repo anchor — AMPA pins no `model:` and asserts no auto-compact threshold (grep → 0 hits, 2026-08-28), so it inherits the wider window wherever the operator runs it | v2.1.247 |
 
-### v2.1.249 – v2.1.284 — two new model defaults, no Breaking change
+### v2.1.249 – v2.1.287 — two new model defaults + plugin-CLI hardening, no Breaking change
 
 | Change | What it means for AMPA | Version |
 | ------ | ----------------------- | ------- |
@@ -476,6 +476,9 @@ None of the above required an AMPA code change. The next table did.
 | **`"attribution": false` setting hides commit/PR attribution; plugin hook-failure errors name the plugin** | No repo anchor — AMPA sets no attribution default (grep → 1 hit, unrelated prose about review replies, 2026-09-29). Named-plugin hook errors are strictly better diagnostics; AMPA registers no hooks (`hooks/hooks.json` is empty by design) | v2.1.281 |
 | **`/doctor` prompt-audit scans CLAUDE.md/skills/agents/commands for outdated prompting patterns; `claude plugin validate` gains MCP-server checks and reserved-name enforcement** | Tooling-side. Running the audit over AMPA's six skills and agent prompt is the cheap drift check; AMPA declares no MCP server in its manifest (verified) and its names pass the existing reserved/invisible-character guards in `tests/test_primary_skills.py` | v2.1.283 |
 | **Only official/vouched plugin sources keep `allowed-tools` pre-approval under `allowManagedPermissionRulesOnly`** | Enterprise-mode constraint only: with that setting on, AMPA (a third-party marketplace plugin) loses pre-approval for the one skill declaring an `allowed-tools` frontmatter line (`skills/ampa-prrd-trdd-kanban/SKILL.md` — the only skill-frontmatter declaration repo-wide, agents/ + skills/ grepped, 2026-09-29), so its Bash calls prompt for permission. Outside enterprise mode nothing changes. Recorded so a prompt there is not debugged as a defect | v2.1.284 |
+| **`claude plugin configure <plugin>` and `install --config <server>.<key>=<value>` added; bundled `.mcpb` MCP servers needing configuration are no longer silently skipped** | No repo anchor — AMPA declares no `.mcpb` bundle and no configurable options (grep options .claude-plugin/plugin.json → 0 hits, 2026-10-03; grep -rl mcpb .claude-plugin/ → 0 files, 2026-10-03); the install-time refusal on id collisions (`.`/`-`/`@`/case) cannot affect a name this repo already publishes | v2.1.285 |
+| **`verify` skill auto-runs before commits (docs/tests-only commits excepted); plugin installs refuse npm git-folder sources; MCP errors stop leaking Bearer/Basic credential values** | Skill-side opportunity, candidate, not adopted — AMPA could ship a small `skills/verify/` to gain the pre-commit gate behavior for its users. The npm-source refusal and credential masking are install/runtime hardening with no AMPA anchor (grep "npm publish|npm install|npx " scripts/publish.py → only 1 hit, an error message suggesting `npm install -g git-cliff`, never an npm publish path, 2026-10-03; grep "Bearer|Basic" hooks/ .claude-plugin/ → 0 hits, 2026-10-03) | v2.1.286 |
+| **Claude Mods (deeper plugin behavior modification) added; `/skill` names typed mid-message now resolve, including `disable-model-invocation` ones; MCP `alwaysLoad: false` defers a server's tools behind tool search; marketplace errors name why a marketplace was refused** | Capability-side — Claude Mods are opt-in and AMPA ships none (grep "claudeMods|alwaysLoad" agents/ skills/ commands/ .claude-plugin/ hooks/ → 0 hits, 2026-10-03); the `/skill` fix helps AMPA's six skills get invoked when a user types them inline; `alwaysLoad` deferral is an operator-level MCP config choice (AMPA's SERENA dependency is configured by the user, not the plugin); clearer marketplace errors reduce support load for this marketplace-distributed plugin | v2.1.287 |
 
 ## See Also
 
