@@ -74,7 +74,7 @@ clean. Source of findings: `reports/ampa-audit/20260622_023521+0200-scripts-test
 
 ### Fix 4 — M2: pre-push-hook.py uvx --version probe has no timeout (consistency)
 - **Defect (✓ verified):** `scripts/pre-push-hook.py:170`
-  `subprocess.run(["uvx","--version"], ...)` has no `timeout`. Add `timeout=10`.
+  the `uvx --version` subprocess call has no `timeout`. Add `timeout=10`.
   **Do NOT change** the warn-and-allow-on-missing-uvx semantics (a documented,
   defensible soft-skip — CI re-runs the strict gate and is the real backstop).
 
