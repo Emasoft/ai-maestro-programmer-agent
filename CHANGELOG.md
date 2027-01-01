@@ -1,11 +1,20 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.1.9] - 2027-01-01
+
+### Documentation
+
+- Remove the auto-hibernate section
 ## [2.1.8] - 2027-01-01
 
 ### Documentation
 
 - Keep one current handoff, drop outdated reports, fix dead references
+
+### Miscellaneous
+
+- V2.1.8
 ## [2.1.7] - 2027-01-01
 
 ### Documentation
