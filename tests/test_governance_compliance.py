@@ -113,7 +113,8 @@ _MEMBER_TARGET_COLUMNS = {
     "backburner", "approval", "design_ai_review", "todo", "verify_assumptions", "plan",
     "dispatch", "dev", "testing", "ai_review", "live_auditing", "blocked",
 }
-_KANBAN_MOVE = re.compile(r"amp-kanban-move(?:\.sh)?\s+<[^>]+>\s+([^\s`]+)")
+# The card id may be a placeholder, a variable, a literal or an ellipsis in prose.
+_KANBAN_MOVE = re.compile(r"amp-kanban-move(?:\.sh)?[ \t]+(?:<[^>]+>|\S+)[ \t]+([^\s`]+)")
 
 
 def test_kanban_moves_target_columns_a_member_may_enter() -> None:
@@ -123,7 +124,7 @@ def test_kanban_moves_target_columns_a_member_may_enter() -> None:
         for p in _agent_facing_md()
         for column in _KANBAN_MOVE.findall(p.read_text(encoding="utf-8"))
     ]
-    assert {column for _, column in moves} >= {"dev", "blocked", "ai_review"}, "a wired transition is missing"
+    assert {column for _, column in moves} >= {"dev", "testing", "blocked", "ai_review"}, "a wired transition is missing"
     offenders = [f"{path}: {column}" for path, column in moves if column not in _MEMBER_TARGET_COLUMNS]
     assert not offenders, "the server would refuse these moves:\n" + "\n".join(offenders)
 

@@ -149,6 +149,14 @@ find real bugs.
 
 ### Step 5.4: Run Tests and Fix Failures
 
+In orchestrated mode, move the card to `testing` before the run (optional and
+non-fatal, as in Step 4.0 of `op-implement-code`). If a test fails, move it back
+to `dev` while you fix it:
+
+```bash
+amp-kanban-move <task-id> testing
+```
+
 Execute tests and verify all pass:
 
 ```bash
