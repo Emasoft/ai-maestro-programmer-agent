@@ -5,8 +5,8 @@ Auto-detects plugin name, version, marketplace, git root, and plugin root.
 Handles subfolder plugins where git root != plugin root.
 
 **NO SKIP POLICY (enforced):**
-Every validation step (tests, lint, CPV --strict validate, version consistency)
-MUST pass with zero errors before the version bump, commit, and push are
+Every validation step (secret scan, tests, lint, CPV --strict validate, version
+consistency) MUST pass with zero errors before the version bump, commit, and push are
 allowed. There are NO flags, environment variables, or configuration options
 to bypass any validation step. If a step fails, the pipeline exits with the
 failing step's exit code and no git state is changed.
@@ -36,6 +36,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -805,6 +806,25 @@ def ensure_git_cliff_available() -> None:
         sys.exit(1)
 
 
+def secret_scan_step(git_root: Path) -> None:
+    """Scan the full git history with gitleaks; exit non-zero on any leak.
+
+    Fails closed: a missing scanner stops the release, because "not scanned"
+    must never read as "no secrets". `--redact` keeps a found secret out of the log.
+    """
+    if shutil.which("gitleaks") is None:
+        print(
+            f"{RED}✗ gitleaks is not installed.{NC}\n"
+            f"  Install with: brew install gitleaks\n"
+            f"  See https://github.com/gitleaks/gitleaks#installing for details.\n"
+            f"  The secret scan is MANDATORY for strict publishing. NO bypass.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    run(["gitleaks", "git", str(git_root), "--redact", "--no-banner"], cwd=git_root)
+    print(f"{GREEN}ok No secrets found in git history{NC}")
+
+
 def ensure_cliff_config(root: Path) -> None:
     """Create a default cliff.toml if the repo doesn't have one.
     The default config follows conventional-commits grouping."""
@@ -1348,6 +1368,12 @@ Examples:
     print(f"  Detected project kind: {BOLD}{kinds_str}{NC}")
     print(f"  Detected project name: {info.name}")
     print(f"  Detected version:      {info.version}")
+
+    # ── Step 1.6: Secret scan (MANDATORY, no skip) ──
+    # Runs before anything is tagged or pushed: a pushed secret stays readable
+    # in forks and caches even after the history is rewritten.
+    print(f"\n{BLUE}=== Step 1.6: Secret scan — gitleaks (mandatory) ==={NC}")
+    secret_scan_step(git_root)
 
     # ── Step 2: Tests (MANDATORY per-language, no skip) ──
     # Runs every applicable language's native test suite. Any failure exits.
