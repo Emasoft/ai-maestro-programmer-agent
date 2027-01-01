@@ -400,20 +400,6 @@ To terminate an AMPA agent, use the `ai-maestro-agents-management` skill to term
 - Messaging identity deregistered
 - Working directory preserved at `~/agents/<project>-programmer-<number>/`
 
-### Auto-Hibernate Feature
-
-AMPA can auto-hibernate after submitting PR for review:
-
-```bash
-# In AMPA's configuration
-AUTO_HIBERNATE_AFTER_PR=true
-AUTO_HIBERNATE_TIMEOUT=600  # 10 minutes of inactivity
-```
-
-(These environment variables are reserved for future use and are not currently implemented.)
-
-This prevents AMPA from consuming resources while waiting for review feedback.
-
 ---
 
 ## 9. Troubleshooting
