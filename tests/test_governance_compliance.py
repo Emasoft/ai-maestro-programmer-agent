@@ -16,7 +16,7 @@ into a breach and the suite fails.
 - **R6.6 / R37.1 (the MAESTRO model).** A MEMBER's escalation/approval chain tops
   out at the MAESTRO reached via AMCOS → MANAGER — never a generic "user" named as
   the authority. The PRRD Tier-3 `USER` label is a fixed contract token (governed
-  by ~/.claude/rules/trdd-approval-tiers.md) and is intentionally EXEMPT — the
+  by .claude/rules/aimaestro-trdd-approval.md) and is intentionally EXEMPT — the
   last test guards that we did not over-zealously rename it.
 
 SCOPE of the citation/text-hash gates (pinned-citation, rule-text hash): a green

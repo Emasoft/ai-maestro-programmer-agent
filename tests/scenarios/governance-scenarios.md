@@ -5,7 +5,7 @@ Behavioral acceptance scenarios for the **PROGRAMMER role-plugin**
 
 They verify the behaviors this plugin's **persona** and **skills** teach — how the agent
 reasons, what it escalates, and what it **refuses** — under the min-approval-requirement
-ladder (`~/.claude/rules/trdd-approval-tiers.md`; the `approval-tier:` field is the
+ladder (`.claude/rules/aimaestro-trdd-approval.md`; the `approval-tier:` field is the
 deprecated, decode-only predecessor), the v3 communication graph, the 3-pillars
 (PRRD / TRDD / kanban) model, and this plugin's IRON decoupling rule **R23**.
 

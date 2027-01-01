@@ -85,7 +85,7 @@ work + DERIVED NPT/EHT tasks, authored directly as a self-mandate) →
 `chief-of-staff` → `manager` → `user`. The MEMBER op-set, the self-mandate rule,
 and which moves need approval are in the `ampa-prrd-trdd-kanban` MEMBER-policy
 skill; the mechanics are the core granular `ama-*` pillar skills. See also
-`~/.claude/rules/trdd-approval-tiers.md`.
+`.claude/rules/aimaestro-trdd-approval.md`.
 **A MEMBER never self-approves its own releases** — entering the release
 pipeline (`publish`/`deploy`) is USER/MANAGER-authorized, and the INTEGRATOR
 (not the MEMBER) owns the `→ complete` flip.

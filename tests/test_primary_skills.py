@@ -485,9 +485,8 @@ def test_claude_code_anchor_names_the_same_version_everywhere() -> None:
     )
 
 # Rebind the anchor for the v2.1.287 realignment: fastedit cannot rewrite a bare
-# module-level assignment value (symbol-not-found / duplication refusals recorded in
-# docs_dev/2026-10-03-realign-287-attempt.md), so the override lives below its original
-# definition; module-level order means this value wins when the tests run.
+# module-level assignment value (symbol-not-found / duplication refusals), so the
+# override lives below its original definition; module-level order means this value wins when the tests run.
 CLAUDE_CODE_ANCHOR = "v2.1.287"
 
 

@@ -147,7 +147,9 @@ This skill operates under the AI Maestro **approval requirements** — the
 and DERIVED NPT/EHT tasks, authored directly as a self-mandate) → `chief-of-staff` →
 `manager` → `user`. (`approval-tier:` is the deprecated, decode-only predecessor:
 `0→none, 1→chief-of-staff, 2→manager, 3→user`; never write it on a new TRDD.)
-See `~/.claude/rules/trdd-approval-tiers.md` for which transitions need approval.
+See `.claude/rules/aimaestro-trdd-approval.md` for which transitions need approval.
+(The AI Maestro server installs that file in each registered agent's folder; a
+standalone session does not have it, and the list below applies on its own.)
 
 - **min-approval-requirement `none` (exempt — just do it):** `dev → testing`,
   `testing → ai_review` on pass, `testing → dev` on fail (mechanical bounce via
@@ -196,7 +198,7 @@ See `~/.claude/rules/trdd-approval-tiers.md` for which transitions need approval
 
 The mechanics live in the core granular `ama-*` pillar skills bundled in
 `ai-maestro-plugin` (the table above). The exempt-vs-approval authority is
-`~/.claude/rules/trdd-approval-tiers.md`. The dialog-loop templates and the
+`.claude/rules/aimaestro-trdd-approval.md`. The dialog-loop templates and the
 missing-derived-TRDD report template live in `ampa-orchestrator-communication`
 (`op-comprehension-handshake`, `op-pre-pr-gate`, `op-report-missing-derived-trdd`).
 The MEMBER persona lives in the `ai-maestro-programmer-agent-main-agent` agent

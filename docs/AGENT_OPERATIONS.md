@@ -517,8 +517,8 @@ that CI and `publish.py` already use.
 
 | Script | Purpose |
 |--------|---------|
-| `scripts/publish.py` | Strict release pipeline — test, lint, validate, bump, push |
-| `scripts/pre-push-hook.py` | Git pre-push hook — runs cpv-remote-validate before each push |
+| `scripts/publish.py` | Strict release pipeline — secret scan, test, lint, validate, bump, push |
+| `scripts/pre-push-hook.py` | Standalone CPV validation hook; not active here, `.githooks/pre-push` is the one in use |
 | `scripts/test_order_pipeline.py` | OrderPipeline validation test suite |
 | `scripts/smart_exec.py` | Cross-platform script executor with timeout support |
 
@@ -593,8 +593,8 @@ that CI and `publish.py` already use.
 > - `ai-maestro-plugin:agent-messaging` skill - Background documentation for the AI Maestro messaging system (runtime uses the `amp-*` CLIs)
 
 ### External References
-- [Claude Code Plugin System](https://docs.anthropic.com/claude/docs/plugins)
-- [SERENA MCP Documentation](https://github.com/Emasoft/serena-mcp)
+- [Claude Code Plugin System](https://code.claude.com/docs/en/plugins)
+- [SERENA MCP Documentation](https://github.com/oraios/serena)
 - [GitHub Pull Requests API](https://docs.github.com/en/rest/pulls)
 
 ---

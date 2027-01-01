@@ -87,8 +87,8 @@ so local copies only drifted behind upstream).
 
 | Script                   | Description                                                   |
 | ------------------------ | ------------------------------------------------------------- |
-| `publish.py`             | Strict release pipeline — test, lint, validate, bump, tag (`v{version}` + the `{name}--v{version}` dependency-resolution tag), atomic push |
-| `pre-push-hook.py`       | Git pre-push hook — runs cpv-remote-validate before each push |
+| `publish.py`             | Strict release pipeline — secret scan, test, lint, validate, bump, tag (`v{version}` + the `{name}--v{version}` dependency-resolution tag), atomic push |
+| `pre-push-hook.py`       | Standalone CPV validation hook; not active here, `.githooks/pre-push` is the one in use |
 | `test_order_pipeline.py` | Manual integration test for the order-processing-pipeline example (companion to `op-notify-completion.md`) |
 | `smart_exec.py`          | Cross-platform script executor with timeout support           |
 
@@ -133,7 +133,7 @@ If this plugin lives inside a parent repository, use the `git-subdir` source
 type:
 
 ```bash
-claude plugin install ai-maestro-programmer-agent --url https://github.com/Emasoft/EMASOFT-PROGRAMMER-AGENT --subdir ai-maestro-programmer-agent
+claude plugin install ai-maestro-programmer-agent --url https://github.com/<owner>/<parent-repo> --subdir ai-maestro-programmer-agent
 ```
 
 Once installed, start a session with the main agent:
@@ -181,12 +181,15 @@ claude --plugin-dir .
 After modifying plugin files, use `/reload-plugins` in your Claude Code session
 to activate changes without restarting.
 
-A pre-push git hook (`scripts/pre-push-hook.py`) runs the validation suite
-before each push. Install it with:
+Releases go out only through `scripts/publish.py`. The tracked pre-push hook in
+`.githooks/` refuses any other push. It is off in a fresh clone; turn it on with:
 
 ```bash
-cp scripts/pre-push-hook.py .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+git config core.hooksPath .githooks
 ```
+
+Publishing needs `uv`, `gh`, `gitleaks` and `git-cliff`. See
+`docs_dev/HANDOFF.md` for the full development setup and the open work.
 
 ### Proxy / TLS Note
 

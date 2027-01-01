@@ -530,7 +530,7 @@ lifecycle and the always-on GitHub-ruleset baseline. It is a unifying layer
 over the TRDD format, the EXEMPT/NON-EXEMPT approval lists, and the
 GOLDEN/SILVER PRRD split: when they agree, follow either; when this adds a
 constraint (proposal folder, approval tier, baseline-deviation gate), this
-governs. **Reference:** `~/.claude/rules/trdd-approval-tiers.md`.
+governs. **Reference:** `.claude/rules/aimaestro-trdd-approval.md`.
 
 **R41 — APPROVAL vs MANDATE** (canonical in ai-maestro `docs/GOVERNANCE-RULES.md`
 v4.5.0+, `?ref=governance-rules`; `design/specs/governance-spec.md` on the same

@@ -1,7 +1,10 @@
 # Development directories
 *_dev/
-docs_dev/
 scripts_dev/
+# docs_dev/ stays ignored except the one current handoff file.
+!/docs_dev/
+/docs_dev/*
+!/docs_dev/HANDOFF.md
 
 # Agent / skill / tool reports. /reports/ is TRACKED: final reports only, run
 # through sanitize-reports before each commit (PRRD S8). /reports_dev/ holds raw,
