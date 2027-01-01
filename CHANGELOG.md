@@ -1,6 +1,17 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.1.7] - 2027-01-01
+
+### Documentation
+
+- Track final reports in git, sanitized (S8.1 to S8.2)
+
+- Add the 22 final audit and fix reports
+
+### Miscellaneous
+
+- Version the project configuration
 ## [2.1.6] - 2027-01-01
 
 ### Bug Fixes
@@ -18,6 +29,8 @@ All notable changes to this project will be documented in this file.
 - Ignore the janitor's memory-scope-leak proposal
 
 - Untrack the janitor's memory-scope-leak proposal
+
+- V2.1.6
 ## [2.1.5] - 2027-01-01
 
 ### Bug Fixes
