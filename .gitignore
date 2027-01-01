@@ -79,6 +79,8 @@ llm_externalizer_output/
 
 # Janitor per-session runtime state (machine-local, regenerated on every arm)
 .janitor/
+# Janitor detector output, rewritten on every run (not a memory page)
+.claude/project/memory/memory-scope-leak-proposed.md
 # >>> ai-maestro-janitor: credential ignore rules (TRDD-V4DQJ1NV) >>>
 id_rsa*
 *.pem
