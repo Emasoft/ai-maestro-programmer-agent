@@ -1,6 +1,23 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.1.6] - 2027-01-01
+
+### Bug Fixes
+
+- Move cards only to columns the server accepts (#7)
+
+- Move the card to testing before the test run (#7)
+
+### Documentation
+
+- Add triage guide for memory scope-leak hits
+
+### Miscellaneous
+
+- Ignore the janitor's memory-scope-leak proposal
+
+- Untrack the janitor's memory-scope-leak proposal
 ## [2.1.5] - 2027-01-01
 
 ### Bug Fixes
@@ -48,6 +65,8 @@ All notable changes to this project will be documented in this file.
 - Link two publish pages to their general USER-scope lessons
 
 - Record the superseded other-session-prrd-work history
+
+- V2.1.5
 
 ### Tests
 
