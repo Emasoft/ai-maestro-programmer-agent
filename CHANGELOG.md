@@ -1,7 +1,62 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.1.5] - 2027-01-01
+
+### Bug Fixes
+
+- Restore the description sentence the anchored replace consumed
+
+- Close the LINK LAW gap + backfill lesson metadata on the changelog page (T-M6PMZ1XE)
+
+- Replace broken references/ link with universal-skill prose pointer
+
+- Restructure ampa-prrd-trdd-kanban to CPV 7-section format (<5000)
+
+### Documentation
+
+- Realign to Claude Code v2.1.249-v2.1.287
+
+- Escape pipes inside two changelog table rows
+
+- Reword a code quote in archived card TRDD-E4E12416
+
+### Features
+
+- Add a mandatory gitleaks secret scan
+
+- Add MEMBER's PRRD/TRDD/Kanban layer (ampa-prrd-trdd-kanban)
+
+- Add Approval discipline section to ampa-prrd-trdd-kanban
+
+- Bootstrap PRRD with G1 GitHub self-id golden rule
+
+### Miscellaneous
+
+- Record the two-layer regenerated-file lesson (ATOM-PKQI-SPYT)
+
+- Enrich pass — widen 3 pages' description triage surfaces
+
+- Add ATOM index lines to 4 PROJECT pages (enrich pass)
+
+- Add janitor heartbeat cron state files
+
+- Ignore credential files (janitor TRDD-V4DQJ1NV)
+
+- Ignore and untrack .janitor/ runtime state
+
+- Link two publish pages to their general USER-scope lessons
+
+- Record the superseded other-session-prrd-work history
+
+### Tests
+
+- Use calc as the command-substitution payload
 ## [2.1.4] - 2026-09-29
+
+### Miscellaneous
+
+- V2.1.4
 
 ### Tests
 
