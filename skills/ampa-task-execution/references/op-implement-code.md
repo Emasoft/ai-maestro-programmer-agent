@@ -39,7 +39,7 @@ Before executing this operation:
 
 ## Procedure
 
-### Step 4.0: Move the Task to `in_progress` in the Kanban (Optional)
+### Step 4.0: Move the Task to `dev` in the Kanban (Optional)
 
 When you begin implementation, reflect the start of work on the kanban board
 using the frozen `amp-kanban-move` CLI — never the server `/api/` directly
@@ -47,13 +47,13 @@ using the frozen `amp-kanban-move` CLI — never the server `/api/` directly
 registration:
 
 ```bash
-amp-kanban-move <task-id> in_progress
+amp-kanban-move <task-id> dev
 ```
 
 On a multi-agent host where the CLI cannot resolve "self", pass your agent UUID:
 
 ```bash
-amp-kanban-move <task-id> in_progress --id <agent-uuid>
+amp-kanban-move <task-id> dev --id <agent-uuid>
 ```
 
 > **Note**: This step is optional and non-fatal. If AI Maestro is not running,

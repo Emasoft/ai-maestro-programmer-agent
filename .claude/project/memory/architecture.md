@@ -2,7 +2,7 @@
 name: architecture
 description: "how does ai-maestro-programmer-agent work — overview, the main parts (main agent, the ampa-* skills + kanban skill, the CPV-direct publish pipeline, the 3-pillars governance under design/), where the PRRD/TRDDs live"
 ocd: 2026-06-16
-lmd: 2026-09-29
+lmd: 2027-01-01
 metadata:
   node_type: memory
   type: project
@@ -40,6 +40,11 @@ gate. It works standalone or orchestrated within the fleet. Distributed via the
 ^ATOM-MEM-WIKI [desc: "AMPA uses the global janitor 3-scope wiki (no per-plugin memory): this page is the PROJECT-scope hub; the memory contract + scope routing live in the plugin's CLAUDE.md.", keywords: memory_system_three_scope_wiki janitor_global_wiki no_per-plugin_memory PROJECT_hub_page memory_contract_in_CLAUDE.md scope_routing_location 3-scope_wiki, ocd: 2026-06-16, lmd: 2026-09-30]
 - Memory: the global janitor 3-scope wiki (this page is the PROJECT hub); the
   contract + scope routing live in `CLAUDE.md`.
+
+
+^ATOM-O40H-ULC5 [desc: "amp-kanban-move accepts only the 22 board columns: start work is dev, never in_progress; amp-task-blocked and amp-task-done only message, they never move the card", keywords: kanban_card_never_moves_when_work_starts Invalid_task_status_in_progress amp-kanban-move_HTTP_error failed_to_move_task start_work_column_is_dev pending_or_in_progress_status_retired amp-task-blocked_does_not_move_the_card amp-task-done_does_not_move_the_card member_cannot_move_card_to_complete non-fatal_step_hides_a_permanent_failure which_column_may_a_programmer_move_to, type: project, ocd: 2027-01-01, lmd: 2027-01-01]
+
+The ai-maestro server accepts only the 22 board columns (or a team's custom ids) in a status update and throws `Invalid task status` for anything else. The old names (`pending`, `in_progress`, `completed`) are mapped only when stored cards are loaded, never on an update. A programmer starts work with `amp-kanban-move <task-id> dev`. `amp-task-blocked` and `amp-task-done` only send a message, so a blocked card also needs `amp-kanban-move <task-id> blocked`. A move to `complete` is refused for the assignee. The skills said `in_progress` until 2027-01-01 (issue 7), and a test pinned that wrong value. The step is documented as non-fatal, so the failure would have stayed invisible. `test_kanban_moves_target_columns_a_member_may_enter` now checks every documented move.
 
 ## Applies to
 - [[publish-ci-vs-dryrun]] — the CPV `remote-validation` publish profile + the

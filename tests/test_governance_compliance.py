@@ -98,11 +98,34 @@ def test_r23_c2_handoff_uses_frozen_status_cli() -> None:
 
 
 def test_r23_c3_start_work_uses_frozen_kanban_move() -> None:
-    """R23-C3: op-implement-code reflects start-of-work via amp-kanban-move in_progress, not a curl."""
+    """R23-C3: op-implement-code reflects start-of-work via amp-kanban-move dev, not a curl."""
     body = (SKILLS_DIR / "ampa-task-execution" / "references" / "op-implement-code.md").read_text(encoding="utf-8")
-    assert "amp-kanban-move" in body, "must repoint the start transition to the frozen amp-kanban-move CLI"
-    assert "in_progress" in body, "the start transition must target the in_progress column"
+    assert "amp-kanban-move <task-id> dev" in body, "the start transition must move the card to the dev column"
     assert not _LIVE_API.search(body) and not _ENV_API.search(body), "stale direct /api/ call still present"
+
+
+# The columns a MEMBER may move its own card into: the 22-column board minus the
+# targets the server reserves for the MANAGER or the owner (ai-maestro
+# lib/kanban-field-authority.ts, GOVERNED_TARGET_COLUMNS). The server rejects any
+# other value, and the skills call the step non-fatal, so a wrong column would
+# fail on every task without anyone noticing (issue #7: `in_progress` did).
+_MEMBER_TARGET_COLUMNS = {
+    "backburner", "approval", "design_ai_review", "todo", "verify_assumptions", "plan",
+    "dispatch", "dev", "testing", "ai_review", "live_auditing", "blocked",
+}
+_KANBAN_MOVE = re.compile(r"amp-kanban-move(?:\.sh)?\s+<[^>]+>\s+([^\s`]+)")
+
+
+def test_kanban_moves_target_columns_a_member_may_enter() -> None:
+    """Every documented amp-kanban-move targets a column the server accepts from a MEMBER."""
+    moves = [
+        (p.relative_to(REPO_ROOT), column)
+        for p in _agent_facing_md()
+        for column in _KANBAN_MOVE.findall(p.read_text(encoding="utf-8"))
+    ]
+    assert {column for _, column in moves} >= {"dev", "blocked", "ai_review"}, "a wired transition is missing"
+    offenders = [f"{path}: {column}" for path, column in moves if column not in _MEMBER_TARGET_COLUMNS]
+    assert not offenders, "the server would refuse these moves:\n" + "\n".join(offenders)
 
 
 def test_r23_c4_submit_for_review_uses_frozen_submit_pr_and_move() -> None:
@@ -117,9 +140,11 @@ def test_r23_c4_submit_for_review_uses_frozen_submit_pr_and_move() -> None:
 
 
 def test_r23_c5_blocked_uses_frozen_task_blocked() -> None:
-    """R23-C5: op-report-blocker reflects the block via amp-task-blocked, not a curl …/api/."""
+    """R23-C5: op-report-blocker messages via amp-task-blocked and moves the card — no curl …/api/."""
     body = (SKILLS_DIR / "ampa-orchestrator-communication" / "references" / "op-report-blocker.md").read_text(encoding="utf-8")
     assert "amp-task-blocked" in body, "must repoint the blocked transition to the frozen amp-task-blocked CLI"
+    # amp-task-blocked only sends a message, so the card needs its own move.
+    assert "amp-kanban-move <task-id> blocked" in body, "the blocked transition must also move the card"
     assert not _LIVE_API.search(body) and not _ENV_API.search(body), "stale direct /api/ call still present"
 
 

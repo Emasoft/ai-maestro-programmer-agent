@@ -114,7 +114,7 @@ This provides independent verification that:
 
 - The task exists in the kanban system (not just in an AMP message)
 - The task is assigned to this agent
-- The task status is `pending` or `in_progress`
+- The task status is `todo`, `dispatch` or `dev`
 
 If the task is NOT found in the kanban:
 

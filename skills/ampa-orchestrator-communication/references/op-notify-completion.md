@@ -243,7 +243,9 @@ task to the `ai_review` column, recording the PR URL:
 amp-kanban-move <task-id> ai_review
 ```
 
-When AMOA/AMIA confirm the task is terminally complete, record the completion:
+When AMOA/AMIA confirm the task is terminally complete, send the completion
+message. It does not move the card, and you must not move it to `complete`
+yourself: the server refuses that transition from the assignee.
 
 ```bash
 amp-task-done "<completion message>"

@@ -182,23 +182,30 @@ Follow these steps to report a blocker:
 ### Reflecting the Block on the Kanban (Optional)
 
 When you report a blocker, also reflect the blocked state on the kanban board
-using the frozen `amp-task-blocked` CLI — never the server `/api/` directly
-(R23 frozen-CLI decoupling). The CLI resolves your team and identity from your
-registration:
+using the frozen CLI — never the server `/api/` directly (R23 frozen-CLI
+decoupling). The CLI resolves your team and identity from your registration.
+
+`amp-task-blocked` only messages the orchestrator. It does not move the card, so
+run both commands:
 
 ```bash
 amp-task-blocked "<reason>"
+amp-kanban-move <task-id> blocked
 ```
 
-On a multi-agent host where the CLI cannot resolve "self", pass your agent UUID:
+When the blocker is resolved, move the card back to the column it was in before
+(usually `dev`):
 
 ```bash
-amp-task-blocked "<reason>" --id <agent-uuid>
+amp-kanban-move <task-id> dev
 ```
 
+On a multi-agent host where the CLI cannot resolve "self", append
+`--id <agent-uuid>` to each call.
+
 > **Note**: This step is optional and non-fatal. If AI Maestro is not running,
-> the programmer has no AID, or the `amp-task-blocked` CLI is unavailable, skip
-> the kanban call and proceed with the AMP blocker report — never block on it.
+> the programmer has no AID, or a CLI is unavailable, skip the kanban calls and
+> proceed with the AMP blocker report — never block on them.
 > The urgent AMP blocker report (orchestrated) or the local operator
 > (standalone) remains authoritative.
 
