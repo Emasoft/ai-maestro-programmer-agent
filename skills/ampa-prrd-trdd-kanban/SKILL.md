@@ -98,7 +98,7 @@ and the CLIs are the direct-access complement.
    `implementation-commits:` (`ama-trdd-update`).
 7. Set `column: testing` (`ama-trdd-transition`), bump `updated:`, and run the
    union of `test-requirements:` and `audit-requirements:`; pipe output to
-   `reports/member/<TS>-tests-<id8>.log`.
+   `reports_dev/member/<TS>-tests-<id8>.log`.
 8. On pass: set `last-test-result: pass`, `last-test-at: <iso>` (`ama-trdd-update`),
    `column: ai_review` (`ama-trdd-transition`). If `delivery: pull-request`,
    **clear the pre-PR gate (loop c) FIRST**: ask ORCH "I believe TRDD-<id8> is
