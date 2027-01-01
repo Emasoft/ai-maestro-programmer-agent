@@ -263,7 +263,7 @@ def test_powershell_module_argv_accepts_clean_names(monkeypatch: pytest.MonkeyPa
     ("module", "cmdlet"),
     [
         ("PSScriptAnalyzer; rm -rf /", "Invoke-ScriptAnalyzer"),  # metachars in module
-        ("Bad$(whoami)", "Invoke-ScriptAnalyzer"),
+        ("Bad$(calc)", "Invoke-ScriptAnalyzer"),
         ("PSScriptAnalyzer", "Invoke-ScriptAnalyzer; calc"),      # metachars in cmdlet
         ("PSScriptAnalyzer", "no-leading-cap"),                   # cmdlet must start uppercase
         ("PSScriptAnalyzer", "MissingDash"),                      # cmdlet must be Verb-Noun
