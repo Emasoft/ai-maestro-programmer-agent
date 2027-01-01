@@ -76,6 +76,9 @@ llm_externalizer_output/
 
 # Added by CPV standardize
 .coverage
+
+# Janitor per-session runtime state (machine-local, regenerated on every arm)
+.janitor/
 # >>> ai-maestro-janitor: credential ignore rules (TRDD-V4DQJ1NV) >>>
 id_rsa*
 *.pem
