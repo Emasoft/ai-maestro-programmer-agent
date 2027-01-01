@@ -1,6 +1,11 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.1.8] - 2027-01-01
+
+### Documentation
+
+- Keep one current handoff, drop outdated reports, fix dead references
 ## [2.1.7] - 2027-01-01
 
 ### Documentation
@@ -12,6 +17,8 @@ All notable changes to this project will be documented in this file.
 ### Miscellaneous
 
 - Version the project configuration
+
+- V2.1.7
 ## [2.1.6] - 2027-01-01
 
 ### Bug Fixes
